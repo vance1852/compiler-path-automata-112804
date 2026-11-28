@@ -1,0 +1,109 @@
+{
+  "edges": [
+    [
+      "G",
+      "J",
+      "Street"
+    ],
+    [
+      "G",
+      "K",
+      "Boardwalk"
+    ],
+    [
+      "J",
+      "C",
+      "Check"
+    ],
+    [
+      "K",
+      "C",
+      "Check"
+    ],
+    [
+      "C",
+      "X",
+      "Walk"
+    ],
+    [
+      "X",
+      "OUT",
+      "Exit"
+    ],
+    [
+      "C",
+      "Y",
+      "Walk"
+    ],
+    [
+      "Y",
+      "OUT",
+      "Exit"
+    ],
+    [
+      "G",
+      "J",
+      "stairs"
+    ]
+  ],
+  "aliases": {
+    "C": "滨河检票",
+    "Y": "滨河检票"
+  },
+  "changes": [
+    {
+      "rev": 2,
+      "closed": [
+        "X",
+        "OUT"
+      ]
+    },
+    {
+      "rev": 3,
+      "added": [
+        [
+          "K",
+          "F",
+          "Ferry"
+        ],
+        [
+          "F",
+          "C",
+          "Walk"
+        ]
+      ]
+    }
+  ],
+  "visits": [
+    {
+      "id": "I1",
+      "walked": [
+        "G",
+        "J",
+        "C",
+        "X"
+      ],
+      "check_spent": true
+    },
+    {
+      "id": "I2",
+      "walked": [
+        "G",
+        "K",
+        "C"
+      ],
+      "check_spent": true
+    }
+  ],
+  "modes": {
+    "I1": "one_way",
+    "I2": "can_divert"
+  },
+  "closures": [
+    {
+      "node": "X",
+      "can_reverse": false,
+      "applies_to": "I1"
+    }
+  ]
+}

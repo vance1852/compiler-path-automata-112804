@@ -1,0 +1,4 @@
+path pass = Gate -> (Street | Boardwalk)+ -> Check -> Walk* -> Exit
+exclude stairs in accessible
+once RequireCheck at Check
+zone east = Street -> Ferry -> Walk
