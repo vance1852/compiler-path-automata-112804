@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "note": "源码中的英文区段名与合成地图真实节点身份的显式绑定。节点 id 才是身份；scenario.aliases 的中文显示名可重复，不得用于差异证明。",
+  "sites": {
+    "Gate": {
+      "node": "G",
+      "label": "入口闸门（真实节点 G）"
+    }
+  },
+  "scopes": {
+    "accessible": {
+      "kind": "all",
+      "label": "本演练的无障碍导览作用域即整张合成地图；exclude stairs in accessible 据此排除全部 stairs 类边"
+    }
+  }
+}

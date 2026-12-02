@@ -1,0 +1,58 @@
+{
+  "probes": [
+    {
+      "id": "P1-rev1-x-exit",
+      "rev": 1,
+      "statement": "pass",
+      "nodes": ["G", "J", "C", "X", "OUT"],
+      "classes": ["Street", "Check", "Walk", "Exit"],
+      "expect": true,
+      "note": "底图上经 J-C-X 到 OUT 的完整票路（Street+Check+Walk+Exit）"
+    },
+    {
+      "id": "P2-y-branch-current",
+      "rev": 3,
+      "statement": "pass",
+      "nodes": ["G", "K", "C", "Y", "OUT"],
+      "classes": ["Boardwalk", "Check", "Walk", "Exit"],
+      "expect": true,
+      "note": "经 C 检票后走 Y 分支到 OUT；Y 与 C 显示名同为「滨河检票」但是不同真实节点"
+    },
+    {
+      "id": "P3-stairs-excluded",
+      "rev": 3,
+      "statement": "pass",
+      "nodes": ["G", "J", "C", "Y", "OUT"],
+      "classes": ["stairs", "Check", "Walk", "Exit"],
+      "expect": false,
+      "note": "G->J 的 stairs 平行边命中 exclude stairs in accessible，必须拒绝并引用声明与精确边"
+    },
+    {
+      "id": "P4-x-closed-rev2",
+      "rev": 3,
+      "statement": "pass",
+      "nodes": ["G", "J", "C", "X", "OUT"],
+      "classes": ["Street", "Check", "Walk", "Exit"],
+      "expect": false,
+      "note": "rev2 精确闭路 X->OUT 后，原 X 出口路线在当前地图不存在"
+    },
+    {
+      "id": "P5-ferry-bypass-no-check",
+      "rev": 3,
+      "statement": "pass",
+      "nodes": ["G", "K", "F", "C", "Y", "OUT"],
+      "classes": ["Boardwalk", "Ferry", "Walk", "Walk", "Exit"],
+      "expect": false,
+      "note": "rev3 新轮渡组合 K->F->C 绕过 Check 验票边，不满足 pass 的验票顺序"
+    },
+    {
+      "id": "P6-east-needs-street-prefix",
+      "rev": 3,
+      "statement": "east",
+      "nodes": ["K", "F", "C"],
+      "classes": ["Ferry", "Walk"],
+      "expect": false,
+      "note": "zone east 完整模式为 Street->Ferry->Walk；K->F->C 只实现其后两段，编译器不做同名/邻接模糊拼接"
+    }
+  ]
+}

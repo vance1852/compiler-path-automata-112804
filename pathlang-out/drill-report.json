@@ -1,0 +1,1096 @@
+{
+  "package": "examples",
+  "manifest_verified": true,
+  "source_sha256": "3481328cf2fafff00ed8a623d6f8f460aa024298d063d1ee63f04fa7d5c8a8db",
+  "revision_chain": [
+    1,
+    2,
+    3
+  ],
+  "latest_rev": 3,
+  "artifact": {
+    "compiler": "pathlang-compiler/1",
+    "map_rev": 3,
+    "map_fingerprint": "99014031fd83876253a6beaf2be8f2ff5f5ac0d4590dd92526ca448a680a4c30",
+    "source_sha256": "3481328cf2fafff00ed8a623d6f8f460aa024298d063d1ee63f04fa7d5c8a8db",
+    "manifest_verified": true,
+    "names_registry": {
+      "version": 1,
+      "note": "源码中的英文区段名与合成地图真实节点身份的显式绑定。节点 id 才是身份；scenario.aliases 的中文显示名可重复，不得用于差异证明。",
+      "sites": {
+        "Gate": {
+          "node": "G",
+          "label": "入口闸门（真实节点 G）"
+        }
+      },
+      "scopes": {
+        "accessible": {
+          "kind": "all",
+          "label": "本演练的无障碍导览作用域即整张合成地图；exclude stairs in accessible 据此排除全部 stairs 类边"
+        }
+      }
+    },
+    "road_classes": [
+      "Boardwalk",
+      "Check",
+      "Exit",
+      "Ferry",
+      "Street",
+      "Walk",
+      "stairs"
+    ],
+    "labels_absent_in_this_revision": [],
+    "node_identities": [
+      "C",
+      "F",
+      "G",
+      "J",
+      "K",
+      "OUT",
+      "X",
+      "Y"
+    ],
+    "display_names": {
+      "C": "滨河检票",
+      "Y": "滨河检票"
+    },
+    "exclude_rules": [
+      {
+        "declaration": "exclude stairs in accessible",
+        "line": 2,
+        "target": "stairs",
+        "target_classes": [
+          "stairs"
+        ],
+        "scope": {
+          "name": "accessible",
+          "kind": "all",
+          "classes": [],
+          "nodes": [],
+          "ref": null
+        },
+        "concrete_excluded_edges": [
+          [
+            "G",
+            "J",
+            "stairs"
+          ]
+        ]
+      }
+    ],
+    "once_effects": [
+      {
+        "qualification": "RequireCheck",
+        "at": "Check"
+      }
+    ],
+    "statements": [
+      {
+        "name": "pass",
+        "kind": "path",
+        "line": 1,
+        "raw": "path pass = Gate -> (Street | Boardwalk)+ -> Check -> Walk* -> Exit",
+        "realized_route_count": 2,
+        "enumeration_truncated": false,
+        "realized_nodes": [
+          "C",
+          "G",
+          "J",
+          "K",
+          "OUT",
+          "Y"
+        ],
+        "realized_edges": [
+          [
+            "Boardwalk",
+            "G",
+            "K"
+          ],
+          [
+            "C",
+            "Check",
+            "J"
+          ],
+          [
+            "C",
+            "Check",
+            "K"
+          ],
+          [
+            "C",
+            "Walk",
+            "Y"
+          ],
+          [
+            "Exit",
+            "OUT",
+            "Y"
+          ],
+          [
+            "G",
+            "J",
+            "Street"
+          ]
+        ],
+        "routes": [
+          {
+            "nodes": [
+              "G",
+              "K",
+              "C",
+              "Y",
+              "OUT"
+            ],
+            "edges": [
+              [
+                "G",
+                "K",
+                "Boardwalk"
+              ],
+              [
+                "K",
+                "C",
+                "Check"
+              ],
+              [
+                "C",
+                "Y",
+                "Walk"
+              ],
+              [
+                "Y",
+                "OUT",
+                "Exit"
+              ]
+            ]
+          },
+          {
+            "nodes": [
+              "G",
+              "J",
+              "C",
+              "Y",
+              "OUT"
+            ],
+            "edges": [
+              [
+                "G",
+                "J",
+                "Street"
+              ],
+              [
+                "J",
+                "C",
+                "Check"
+              ],
+              [
+                "C",
+                "Y",
+                "Walk"
+              ],
+              [
+                "Y",
+                "OUT",
+                "Exit"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "east",
+        "kind": "zone",
+        "line": 4,
+        "raw": "zone east = Street -> Ferry -> Walk",
+        "realized_route_count": 0,
+        "enumeration_truncated": false,
+        "realized_nodes": [],
+        "realized_edges": [],
+        "routes": []
+      }
+    ],
+    "same_name_groups": {
+      "滨河检票": [
+        "C",
+        "Y"
+      ]
+    },
+    "closed_edges": [
+      {
+        "edge": [
+          "X",
+          "OUT",
+          "Exit"
+        ],
+        "citation": "changes[rev=2] 闭路引用 [X, OUT]"
+      }
+    ]
+  },
+  "diffs": [
+    {
+      "title": "examples 修订 rev1 -> rev2",
+      "map": {
+        "rev_a": 1,
+        "rev_b": 2,
+        "added_edges": [],
+        "removed_edges": [
+          [
+            "X",
+            "OUT",
+            "Exit"
+          ]
+        ],
+        "added_nodes": [],
+        "removed_nodes": [],
+        "closures_between": [
+          {
+            "citation": "changes[rev=2]",
+            "closed_ref": [
+              "X",
+              "OUT"
+            ],
+            "affected_edges": [
+              [
+                "X",
+                "OUT",
+                "Exit"
+              ]
+            ]
+          }
+        ],
+        "alias_changes": [],
+        "same_name_groups_a": {
+          "滨河检票": [
+            "C",
+            "Y"
+          ]
+        },
+        "same_name_groups_b": {
+          "滨河检票": [
+            "C",
+            "Y"
+          ]
+        }
+      },
+      "scopes": [
+        {
+          "statement": "east",
+          "kind": "zone",
+          "routes_added": [],
+          "routes_removed": [],
+          "edges_added": [],
+          "edges_removed": [],
+          "namesake_notes": [],
+          "identity_safe": true
+        },
+        {
+          "statement": "pass",
+          "kind": "path",
+          "routes_added": [],
+          "routes_removed": [
+            {
+              "nodes": [
+                "G",
+                "J",
+                "C",
+                "X",
+                "OUT"
+              ],
+              "edges": [
+                [
+                  "G",
+                  "J",
+                  "Street"
+                ],
+                [
+                  "J",
+                  "C",
+                  "Check"
+                ],
+                [
+                  "C",
+                  "X",
+                  "Walk"
+                ],
+                [
+                  "X",
+                  "OUT",
+                  "Exit"
+                ]
+              ]
+            },
+            {
+              "nodes": [
+                "G",
+                "K",
+                "C",
+                "X",
+                "OUT"
+              ],
+              "edges": [
+                [
+                  "G",
+                  "K",
+                  "Boardwalk"
+                ],
+                [
+                  "K",
+                  "C",
+                  "Check"
+                ],
+                [
+                  "C",
+                  "X",
+                  "Walk"
+                ],
+                [
+                  "X",
+                  "OUT",
+                  "Exit"
+                ]
+              ]
+            }
+          ],
+          "edges_added": [],
+          "edges_removed": [
+            [
+              "C",
+              "X",
+              "Walk"
+            ],
+            [
+              "X",
+              "OUT",
+              "Exit"
+            ]
+          ],
+          "namesake_notes": [
+            "显示名「滨河检票」对应多个真实节点身份：['C', 'Y']；本次范围变化触及 ['C']。差异按节点 id 与边三元组计算，不得把 C 的新连通性记到另一个同名路口 ['Y'] 上。"
+          ],
+          "identity_safe": true
+        }
+      ],
+      "statements_only_in_a": [],
+      "statements_only_in_b": [],
+      "identity_policy": "所有身份键均为节点 id 与 (u,v,class) 精确边三元组；显示名仅用于展示与同名告警。"
+    },
+    {
+      "title": "examples 修订 rev2 -> rev3",
+      "map": {
+        "rev_a": 2,
+        "rev_b": 3,
+        "added_edges": [
+          [
+            "F",
+            "C",
+            "Walk"
+          ],
+          [
+            "K",
+            "F",
+            "Ferry"
+          ]
+        ],
+        "removed_edges": [],
+        "added_nodes": [
+          "F"
+        ],
+        "removed_nodes": [],
+        "closures_between": [],
+        "alias_changes": [],
+        "same_name_groups_a": {
+          "滨河检票": [
+            "C",
+            "Y"
+          ]
+        },
+        "same_name_groups_b": {
+          "滨河检票": [
+            "C",
+            "Y"
+          ]
+        }
+      },
+      "scopes": [
+        {
+          "statement": "east",
+          "kind": "zone",
+          "routes_added": [],
+          "routes_removed": [],
+          "edges_added": [],
+          "edges_removed": [],
+          "namesake_notes": [
+            "变更道路 F -> C [Walk] 触及同名站点 ['C']（显示名「滨河检票」，同组真实身份 ['C', 'Y']）；道路按精确三元组 ('F', 'C', 'Walk') 登记，不得按显示名把它归到组内其他节点。"
+          ],
+          "identity_safe": true
+        },
+        {
+          "statement": "pass",
+          "kind": "path",
+          "routes_added": [],
+          "routes_removed": [],
+          "edges_added": [],
+          "edges_removed": [],
+          "namesake_notes": [
+            "变更道路 F -> C [Walk] 触及同名站点 ['C']（显示名「滨河检票」，同组真实身份 ['C', 'Y']）；道路按精确三元组 ('F', 'C', 'Walk') 登记，不得按显示名把它归到组内其他节点。"
+          ],
+          "identity_safe": true
+        }
+      ],
+      "statements_only_in_a": [],
+      "statements_only_in_b": [],
+      "identity_policy": "所有身份键均为节点 id 与 (u,v,class) 精确边三元组；显示名仅用于展示与同名告警。"
+    }
+  ],
+  "triage": {
+    "package": "examples",
+    "map_rev": 3,
+    "map_fingerprint": "99014031fd83876253a6beaf2be8f2ff5f5ac0d4590dd92526ca448a680a4c30",
+    "source_sha256": "3481328cf2fafff00ed8a623d6f8f460aa024298d063d1ee63f04fa7d5c8a8db",
+    "statement": "pass",
+    "compiler_warnings": [],
+    "summary": {
+      "continuable": [
+        "I2"
+      ],
+      "needs_handover": [
+        "I1"
+      ]
+    },
+    "trips": [
+      {
+        "visit_id": "I1",
+        "status": "needs_handover",
+        "current_node": "X",
+        "mode": "one_way",
+        "receipt_check_spent": true,
+        "statement": "pass",
+        "receipt_consistent_with_actual_edges": true,
+        "prefix_resolutions": [
+          {
+            "edges": [
+              [
+                "G",
+                "J",
+                "Street"
+              ],
+              [
+                "J",
+                "C",
+                "Check"
+              ],
+              [
+                "C",
+                "X",
+                "Walk"
+              ]
+            ],
+            "edge_classes": [
+              "Street",
+              "Check",
+              "Walk"
+            ],
+            "replay_survives": true,
+            "check_used_by_prefix": [
+              "RequireCheck"
+            ],
+            "blocked": []
+          },
+          {
+            "edges": [
+              [
+                "G",
+                "J",
+                "stairs"
+              ],
+              [
+                "J",
+                "C",
+                "Check"
+              ],
+              [
+                "C",
+                "X",
+                "Walk"
+              ]
+            ],
+            "edge_classes": [
+              "stairs",
+              "Check",
+              "Walk"
+            ],
+            "replay_survives": false,
+            "check_used_by_prefix": [],
+            "blocked": [
+              {
+                "position": 0,
+                "edge": [
+                  "G",
+                  "J",
+                  "stairs"
+                ],
+                "reason": "excluded",
+                "detail": "边 G -> J [stairs] 虽不属于当前模式位置，且被排除规则命中：exclude stairs in accessible",
+                "rule_declaration": "exclude stairs in accessible"
+              }
+            ]
+          }
+        ],
+        "continuations": [],
+        "blockers": [
+          {
+            "kind": "closed_edge",
+            "message": "前方道路 X -> OUT [Exit] 在当前 rev3 已闭路，游客无法沿该边继续；这是精确有向边变更。",
+            "citation": "changes[rev=2]",
+            "edges": [
+              [
+                "X",
+                "OUT",
+                "Exit"
+              ]
+            ],
+            "node": "X",
+            "expected_atoms": []
+          },
+          {
+            "kind": "no_reverse",
+            "message": "行程 I1 在节点 X（显示名 X）被登记为不可折返（can_reverse=false）；即使存在回头路也不能用折返续接。",
+            "citation": "scenario.closures: node=X, can_reverse=false, applies_to=I1",
+            "edges": [],
+            "node": "X",
+            "expected_atoms": []
+          }
+        ],
+        "old_plan_recheck": [
+          {
+            "matched_route": {
+              "nodes": [
+                "G",
+                "J",
+                "C",
+                "X",
+                "OUT"
+              ],
+              "edges": [
+                [
+                  "G",
+                  "J",
+                  "Street"
+                ],
+                [
+                  "J",
+                  "C",
+                  "Check"
+                ],
+                [
+                  "C",
+                  "X",
+                  "Walk"
+                ],
+                [
+                  "X",
+                  "OUT",
+                  "Exit"
+                ]
+              ]
+            },
+            "remainder_edges": [
+              [
+                "X",
+                "OUT",
+                "Exit"
+              ]
+            ],
+            "remainder_open_now": false,
+            "closed_remainder_edges": [
+              [
+                "X",
+                "OUT",
+                "Exit"
+              ]
+            ],
+            "note": "旧导览路线与实际前缀 ['G', 'J', 'C', 'X'] 一致；其未行余段在当前 rev3 有 1 条边已闭路。续接结论以当前地图实际搜索为准，不沿用旧计划。"
+          }
+        ],
+        "citations": [
+          "path pass = Gate -> (Street | Boardwalk)+ -> Check -> Walk* -> Exit",
+          "exclude stairs in accessible",
+          "changes[rev=2] closed=['X', 'OUT'] added=None",
+          "changes[rev=3] closed=None added=[['K', 'F', 'Ferry'], ['F', 'C', 'Walk']]",
+          "scenario.closures 登记：{'node': 'X', 'can_reverse': False, 'applies_to': 'I1'}"
+        ],
+        "summary": "I1 在 X 无法自助续接，需现场交接。 阻断类型：closed_edge, no_reverse 确切道路：X->OUT[Exit] 旧路线未行余段中已闭路：X->OUT[Exit]（不能据旧导览证明可达） 交接时请向游客出示上述声明出处与精确边，并由现场决定改线/ escort/退票。",
+        "refetch_policy": "重新取导览只重新编译当前地图与语句；验票资格以实际走过的边和设备回执为准，不重置、不补发。"
+      },
+      {
+        "visit_id": "I2",
+        "status": "continuable",
+        "current_node": "C",
+        "mode": "can_divert",
+        "receipt_check_spent": true,
+        "statement": "pass",
+        "receipt_consistent_with_actual_edges": true,
+        "prefix_resolutions": [
+          {
+            "edges": [
+              [
+                "G",
+                "K",
+                "Boardwalk"
+              ],
+              [
+                "K",
+                "C",
+                "Check"
+              ]
+            ],
+            "edge_classes": [
+              "Boardwalk",
+              "Check"
+            ],
+            "replay_survives": true,
+            "check_used_by_prefix": [
+              "RequireCheck"
+            ],
+            "blocked": []
+          }
+        ],
+        "continuations": [
+          {
+            "nodes": [
+              "C",
+              "Y",
+              "OUT"
+            ],
+            "edges": [
+              [
+                "C",
+                "Y",
+                "Walk"
+              ],
+              [
+                "Y",
+                "OUT",
+                "Exit"
+              ]
+            ],
+            "matched_statement": "pass",
+            "trace": [
+              {
+                "kind": "edge",
+                "atom": "Walk",
+                "description": "按区段 Walk 走过 C -> Y [Walk]",
+                "edge": [
+                  "C",
+                  "Y",
+                  "Walk"
+                ],
+                "effect": null
+              },
+              {
+                "kind": "edge",
+                "atom": "Exit",
+                "description": "按区段 Exit 走过 Y -> OUT [Exit]",
+                "edge": [
+                  "Y",
+                  "OUT",
+                  "Exit"
+                ],
+                "effect": null
+              }
+            ],
+            "check_used": [
+              "RequireCheck"
+            ],
+            "prefix_edges": [
+              [
+                "G",
+                "K",
+                "Boardwalk"
+              ],
+              [
+                "K",
+                "C",
+                "Check"
+              ]
+            ]
+          }
+        ],
+        "blockers": [],
+        "old_plan_recheck": [
+          {
+            "matched_route": {
+              "nodes": [
+                "G",
+                "K",
+                "C",
+                "Y",
+                "OUT"
+              ],
+              "edges": [
+                [
+                  "G",
+                  "K",
+                  "Boardwalk"
+                ],
+                [
+                  "K",
+                  "C",
+                  "Check"
+                ],
+                [
+                  "C",
+                  "Y",
+                  "Walk"
+                ],
+                [
+                  "Y",
+                  "OUT",
+                  "Exit"
+                ]
+              ]
+            },
+            "remainder_edges": [
+              [
+                "C",
+                "Y",
+                "Walk"
+              ],
+              [
+                "Y",
+                "OUT",
+                "Exit"
+              ]
+            ],
+            "remainder_open_now": true,
+            "closed_remainder_edges": [],
+            "note": "旧导览路线与实际前缀 ['G', 'K', 'C'] 一致；其未行余段在当前 rev3 仍全部通行。续接结论以当前地图实际搜索为准，不沿用旧计划。"
+          },
+          {
+            "matched_route": {
+              "nodes": [
+                "G",
+                "K",
+                "C",
+                "X",
+                "OUT"
+              ],
+              "edges": [
+                [
+                  "G",
+                  "K",
+                  "Boardwalk"
+                ],
+                [
+                  "K",
+                  "C",
+                  "Check"
+                ],
+                [
+                  "C",
+                  "X",
+                  "Walk"
+                ],
+                [
+                  "X",
+                  "OUT",
+                  "Exit"
+                ]
+              ]
+            },
+            "remainder_edges": [
+              [
+                "C",
+                "X",
+                "Walk"
+              ],
+              [
+                "X",
+                "OUT",
+                "Exit"
+              ]
+            ],
+            "remainder_open_now": false,
+            "closed_remainder_edges": [
+              [
+                "X",
+                "OUT",
+                "Exit"
+              ]
+            ],
+            "note": "旧导览路线与实际前缀 ['G', 'K', 'C'] 一致；其未行余段在当前 rev3 有 1 条边已闭路。续接结论以当前地图实际搜索为准，不沿用旧计划。"
+          }
+        ],
+        "citations": [
+          "path pass = Gate -> (Street | Boardwalk)+ -> Check -> Walk* -> Exit",
+          "exclude stairs in accessible",
+          "changes[rev=2] closed=['X', 'OUT'] added=None",
+          "changes[rev=3] closed=None added=[['K', 'F', 'Ferry'], ['F', 'C', 'Walk']]"
+        ],
+        "summary": "I2 已到达 C（验票回执 check_spent=True），在当前 rev3 地图上找到 1 条可续余段；资格沿实际前缀携带，重新取导览不产生新验票资格。",
+        "refetch_policy": "重新取导览只重新编译当前地图与语句；验票资格以实际走过的边和设备回执为准，不重置、不补发。"
+      }
+    ]
+  },
+  "probes": [
+    {
+      "id": "P1-rev1-x-exit",
+      "label": "",
+      "note": "底图上经 J-C-X 到 OUT 的完整票路（Street+Check+Walk+Exit）",
+      "rev": 1,
+      "statement": "pass",
+      "nodes": [
+        "G",
+        "J",
+        "C",
+        "X",
+        "OUT"
+      ],
+      "classes": [
+        "Street",
+        "Check",
+        "Walk",
+        "Exit"
+      ],
+      "allowed": true,
+      "expected_allowed": true,
+      "matches_expectation": true,
+      "reason": "",
+      "explanation": "路线被语句 'pass' 接受：\n  · 命名站点 Gate 锚定当前节点 G（真实身份 G）\n  · 按区段 Street 走过 G -> J [Street]\n  · 按区段 Check 走过 J -> C [Check]；使用验票资格 RequireCheck\n  · 按区段 Walk 走过 C -> X [Walk]\n  · 按区段 Exit 走过 X -> OUT [Exit]\n验票资格状态：RequireCheck 已使用（once，仅一次）\n排除规则未命中本路线。",
+      "trace": [
+        {
+          "kind": "guard",
+          "atom": "Gate",
+          "description": "命名站点 Gate 锚定当前节点 G（真实身份 G）",
+          "edge": null,
+          "effect": null
+        },
+        {
+          "kind": "edge",
+          "atom": "Street",
+          "description": "按区段 Street 走过 G -> J [Street]",
+          "edge": [
+            "G",
+            "J",
+            "Street"
+          ],
+          "effect": null
+        },
+        {
+          "kind": "edge",
+          "atom": "Check",
+          "description": "按区段 Check 走过 J -> C [Check]；使用验票资格 RequireCheck",
+          "edge": [
+            "J",
+            "C",
+            "Check"
+          ],
+          "effect": "RequireCheck"
+        },
+        {
+          "kind": "edge",
+          "atom": "Walk",
+          "description": "按区段 Walk 走过 C -> X [Walk]",
+          "edge": [
+            "C",
+            "X",
+            "Walk"
+          ],
+          "effect": null
+        },
+        {
+          "kind": "edge",
+          "atom": "Exit",
+          "description": "按区段 Exit 走过 X -> OUT [Exit]",
+          "edge": [
+            "X",
+            "OUT",
+            "Exit"
+          ],
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "P2-y-branch-current",
+      "label": "",
+      "note": "经 C 检票后走 Y 分支到 OUT；Y 与 C 显示名同为「滨河检票」但是不同真实节点",
+      "rev": 3,
+      "statement": "pass",
+      "nodes": [
+        "G",
+        "K",
+        "C",
+        "Y",
+        "OUT"
+      ],
+      "classes": [
+        "Boardwalk",
+        "Check",
+        "Walk",
+        "Exit"
+      ],
+      "allowed": true,
+      "expected_allowed": true,
+      "matches_expectation": true,
+      "reason": "",
+      "explanation": "路线被语句 'pass' 接受：\n  · 命名站点 Gate 锚定当前节点 G（真实身份 G）\n  · 按区段 Boardwalk 走过 G -> K [Boardwalk]\n  · 按区段 Check 走过 K -> C [Check]；使用验票资格 RequireCheck\n  · 按区段 Walk 走过 C -> Y [Walk]\n  · 按区段 Exit 走过 Y -> OUT [Exit]\n验票资格状态：RequireCheck 已使用（once，仅一次）\n排除规则未命中本路线。",
+      "trace": [
+        {
+          "kind": "guard",
+          "atom": "Gate",
+          "description": "命名站点 Gate 锚定当前节点 G（真实身份 G）",
+          "edge": null,
+          "effect": null
+        },
+        {
+          "kind": "edge",
+          "atom": "Boardwalk",
+          "description": "按区段 Boardwalk 走过 G -> K [Boardwalk]",
+          "edge": [
+            "G",
+            "K",
+            "Boardwalk"
+          ],
+          "effect": null
+        },
+        {
+          "kind": "edge",
+          "atom": "Check",
+          "description": "按区段 Check 走过 K -> C [Check]；使用验票资格 RequireCheck",
+          "edge": [
+            "K",
+            "C",
+            "Check"
+          ],
+          "effect": "RequireCheck"
+        },
+        {
+          "kind": "edge",
+          "atom": "Walk",
+          "description": "按区段 Walk 走过 C -> Y [Walk]",
+          "edge": [
+            "C",
+            "Y",
+            "Walk"
+          ],
+          "effect": null
+        },
+        {
+          "kind": "edge",
+          "atom": "Exit",
+          "description": "按区段 Exit 走过 Y -> OUT [Exit]",
+          "edge": [
+            "Y",
+            "OUT",
+            "Exit"
+          ],
+          "effect": null
+        }
+      ]
+    },
+    {
+      "id": "P3-stairs-excluded",
+      "label": "",
+      "note": "G->J 的 stairs 平行边命中 exclude stairs in accessible，必须拒绝并引用声明与精确边",
+      "rev": 3,
+      "statement": "pass",
+      "nodes": [
+        "G",
+        "J",
+        "C",
+        "Y",
+        "OUT"
+      ],
+      "classes": [
+        "stairs",
+        "Check",
+        "Walk",
+        "Exit"
+      ],
+      "allowed": false,
+      "expected_allowed": false,
+      "matches_expectation": true,
+      "reason": "excluded",
+      "explanation": "路线被排除声明否决：\n  声明（第 2 行）：exclude stairs in accessible\n  命中范围：accessible（all）\n  精确道路：G -> J [stairs]（道路类 stairs）\n  目标道路类：['stairs']",
+      "trace": []
+    },
+    {
+      "id": "P4-x-closed-rev2",
+      "label": "",
+      "note": "rev2 精确闭路 X->OUT 后，原 X 出口路线在当前地图不存在",
+      "rev": 3,
+      "statement": "pass",
+      "nodes": [
+        "G",
+        "J",
+        "C",
+        "X",
+        "OUT"
+      ],
+      "classes": [
+        "Street",
+        "Check",
+        "Walk",
+        "Exit"
+      ],
+      "allowed": false,
+      "expected_allowed": false,
+      "matches_expectation": true,
+      "reason": "closed_edge",
+      "explanation": "路线第 4 段使用了当前 rev3 已闭路的精确有向边：\n  道路：X -> OUT [Exit]\n  出处：changes[rev=2] 闭路引用 [X, OUT]\n该边不属于本修订的通行地图，任何路径语句都不能据此判定路线允许；请在当前地图上寻找余段或走现场交接。",
+      "trace": []
+    },
+    {
+      "id": "P5-ferry-bypass-no-check",
+      "label": "",
+      "note": "rev3 新轮渡组合 K->F->C 绕过 Check 验票边，不满足 pass 的验票顺序",
+      "rev": 3,
+      "statement": "pass",
+      "nodes": [
+        "G",
+        "K",
+        "F",
+        "C",
+        "Y",
+        "OUT"
+      ],
+      "classes": [
+        "Boardwalk",
+        "Ferry",
+        "Walk",
+        "Walk",
+        "Exit"
+      ],
+      "allowed": false,
+      "expected_allowed": false,
+      "matches_expectation": true,
+      "reason": "pattern_mismatch",
+      "explanation": "路线在第 2 段 K -> F [Ferry] 偏离语句 'pass'：\n  边 K -> F [Ferry] 的道路类 'Ferry' 不匹配当前模式位置允许的区段\n  语句原文：path pass = Gate -> (Street | Boardwalk)+ -> Check -> Walk* -> Exit",
+      "trace": []
+    },
+    {
+      "id": "P6-east-needs-street-prefix",
+      "label": "",
+      "note": "zone east 完整模式为 Street->Ferry->Walk；K->F->C 只实现其后两段，编译器不做同名/邻接模糊拼接",
+      "rev": 3,
+      "statement": "east",
+      "nodes": [
+        "K",
+        "F",
+        "C"
+      ],
+      "classes": [
+        "Ferry",
+        "Walk"
+      ],
+      "allowed": false,
+      "expected_allowed": false,
+      "matches_expectation": true,
+      "reason": "pattern_mismatch",
+      "explanation": "路线在第 1 段 K -> F [Ferry] 偏离语句 'east'：\n  边 K -> F [Ferry] 的道路类 'Ferry' 不匹配当前模式位置允许的区段\n  语句原文：zone east = Street -> Ferry -> Walk",
+      "trace": []
+    }
+  ],
+  "all_probes_match": true
+}

@@ -1,0 +1,7 @@
+{
+  "rev": 4,
+  "note": "现场登记示例：rev2 闭路 X->OUT 后 I1 被困 X；若现场新铺 X->Y 的 Walk 接驳，登记后重新编译，I1 应改判为可经 X->Y->OUT 续接。该 overlay 只在内存合并，不修改 manifest 指纹保护的 scenario.json。",
+  "added": [
+    ["X", "Y", "Walk"]
+  ]
+}
